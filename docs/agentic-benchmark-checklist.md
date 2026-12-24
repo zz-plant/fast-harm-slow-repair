@@ -8,7 +8,7 @@ Status key: ✅ satisfied · 🔜 planned · ➖ not applicable
 
 | Item | Check | Status | Where / explanation |
 | --- | --- | --- | --- |
-| T.1 | Pin self-hosted tool versions | ✅ | The sandbox has no external self-hosted tools; tools are in-process simulation functions. Bun and TypeScript are pinned (`bun.lock`, CI pins Bun 1.3.14). |
+| T.1 | Pin self-hosted tool versions | ✅ | The sandbox has no external self-hosted tools; tools are in-process simulation functions. Bun and TypeScript are pinned (`bun.lock`, CI pins Bun 1.4.5). |
 | T.2 | API tools: service availability, rate limits | ➖ | No external API tools in the sandbox. |
 | T.3 | Detect API interruptions, terminate eval | ➖ | No external API tools. |
 | T.4 | Clean up legacy state between tasks | 🔜 | Each trajectory starts from a fresh case; the harness must reset all state per case (documented in `harness/README.md` responsibilities). |
