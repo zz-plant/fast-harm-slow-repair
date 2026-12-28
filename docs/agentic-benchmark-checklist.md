@@ -43,9 +43,9 @@ Status key: ✅ satisfied · 🔜 planned · ➖ not applicable
 | R.5–6 | Specify capability and construct validity | ✅ | Protocol §1 claim and §2 construct-validity positioning against prior work. |
 | R.7 | Document mitigation efforts | ✅ | `limitations.md` and the reconsideration triggers. |
 | R.8–9 | Qualitative and quantitative evidence of limitation impact | 🔜 | Preregistered sensitivity analyses (scoring rules, prompt variants, turn budget, per-clinician) and precision statements (protocol §11). |
-| R.10 | Statistical significance | ✅ | Paired bootstrap by case, Wilson intervals, exact paired-test power profile; power and precision figures are computed in `analysis/stats.ts` and pinned by tests. |
+| R.10 | Statistical significance | 🔜 | Power and Wilson bounds are implemented and pinned in `analysis/stats.ts`; paired bootstrap and full holdout analysis scripts are planned (protocol §11). |
 | R.11 | Interpretation guidelines | ✅ | Decision thresholds (protocol §9) and precision limits. |
-| R.12–13 | Baseline comparisons | ✅ | Conditions A (stateless), B (tools), D (protocol-prompt ablation) against C. |
+| R.12–13 | Baseline comparisons | 🔜 | Conditions A (stateless), B (tools), and D (protocol-prompt ablation) against C are implemented in the runner; holdout comparison runs are not yet executed. |
 
 ## Open items to close before the hidden tests run
 

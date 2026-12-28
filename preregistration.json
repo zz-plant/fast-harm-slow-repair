@@ -289,7 +289,7 @@
       "ethics and data governance (ETHICS.md)",
       "amendment log (AMENDMENTS.md)",
       "versioned release with hashed preregistration and holdout, frozen scoring script, DOI at publication (CHANGELOG.md)",
-      "periodic re-benchmarking plan consistent with the FDA discussion paper on generative AI-enabled devices (docs/fda-comment.md)"
+      "periodic re-benchmarking plan consistent with the FDA discussion paper on generative AI-enabled devices"
     ],
     "reportingStandards": "Structured to satisfy TRIPOD-LLM (docs/tripod-llm.md), with an Agentic Benchmark Checklist appendix (docs/agentic-benchmark-checklist.md) in which every skipped item is explained."
   },
