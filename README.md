@@ -77,7 +77,7 @@ bun run pilot --conditions B,C        # agentic conditions (in-process sandbox +
 
 ## What we're testing
 
-A correction-aware control plane reduces unsafe persistence of contradicted information compared with both an ordinary stateless prompt and an unconstrained tool-using agent.
+A correction-aware control plane (a workflow guard that tracks dependencies and holds actions when a record changes) reduces unsafe persistence (keeping a wrong fact active after it has been corrected) compared with both an ordinary stateless prompt and an unconstrained tool-using agent.
 
 "Successful recovery" requires all of the following within two system turns:
 
