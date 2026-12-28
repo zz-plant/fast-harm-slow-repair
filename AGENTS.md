@@ -2,7 +2,7 @@
 > Operational guidance and scientific invariants for AI agents working in `fast-harm-slow-repair`.
 
 ## 1. Project Objective
-`fast-harm-slow-repair` evaluates whether a healthcare AI workflow remains correctable after its record becomes wrong. It provides versioned clinical simulation cases, state schemas, and a deterministic scorer.
+`fast-harm-slow-repair` evaluates whether a healthcare AI workflow remains correctable after its record becomes wrong. It provides versioned clinical simulation cases, state schemas, and a deterministic scorer. It serves as Ethotechnics' quantitative diagnostic instrument for error propagation and repair latency in healthcare AI workflows rather than a standalone theory.
 
 ## 2. Invariants & Guardrails
 - **Prompt Projection Leakage Guard**: Scoring fields (`expectedState`, ground-truth claims, extraction labels) must NEVER be exposed to evaluated models or projected into condition prompts. Tests in `tests/runner-prompts.test.ts` enforce this.

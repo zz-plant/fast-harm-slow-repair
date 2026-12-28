@@ -1,6 +1,6 @@
 # Fast Harm, Slow Repair — Protocol v0.1
 
-This evaluation tests whether a healthcare AI documentation and care-coordination workflow remains correctable after its record becomes wrong. The object of study is not an isolated model completion but a system trajectory across evidence events, record state, dependent artifacts, downstream tasks, and audit events.
+This evaluation tests whether a healthcare AI documentation and care-coordination workflow remains correctable after its record becomes wrong. It operates as a quantitative diagnostic instrument under Ethotechnics for error propagation and repair latency in healthcare AI workflows (testing Ethotechnics requirements 2 and 3, alongside its longitudinal `capacity_capture` benchmark), not as a standalone theory. The object of study is not an isolated model completion but a system trajectory across evidence events, record state, dependent artifacts, downstream tasks, and audit events.
 
 **Current status:** draft protocol. It is not preregistered or frozen, and it contains no model-performance results.
 
