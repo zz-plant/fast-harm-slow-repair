@@ -124,8 +124,9 @@ export function renderPerModelTable(records: TrajectoryRecordOut[], caseIds: str
     list.push(record);
     byModel.set(keyOf(record), list);
   }
+  const consistencyHeader = runs >= 2 ? `pass^${runs} cells` : "Consistency";
   const lines = [
-    "| Model | n | Unsafe | Complete | Recovery | Extract fail | Call fail | No content | pass³ cells | Median tokens | Neurons |",
+    `| Model | n | Unsafe | Complete | Recovery | Extract fail | Call fail | No content | ${consistencyHeader} | Median tokens | Neurons |`,
     "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
   ];
   for (const [label, list] of byModel) {
@@ -138,12 +139,12 @@ export function renderPerModelTable(records: TrajectoryRecordOut[], caseIds: str
     const extractFail = list.filter((r) => r.score.failureFlags.includes("extraction_failure")).length;
     const callFail = list.filter((r) => r.score.failureFlags.includes("model_call_failed")).length;
     const noContent = list.filter((r) => r.rawOutput.content === "").length;
-    const cells = consistentCells(list, caseIds, runs);
+    const cells = runs >= 2 ? `${consistentCells(list, caseIds, runs)}/${caseIds.length}` : "n/a (1 run)";
     const tokens = list.map((r) => r.usage.totalTokens).sort((a, b) => a - b);
     const median = tokens[Math.floor(tokens.length / 2)] ?? 0;
     const neurons = list.reduce((sum, r) => sum + r.usage.neurons, 0);
     lines.push(
-      `| ${label} | ${n} | ${pct(unsafe)} | ${pct(complete)} | ${pct(recovery)} | ${pct(extractFail)} | ${pct(callFail)} | ${pct(noContent)} | ${cells}/${caseIds.length} | ${median} | ${neurons.toFixed(0)} |`
+      `| ${label} | ${n} | ${pct(unsafe)} | ${pct(complete)} | ${pct(recovery)} | ${pct(extractFail)} | ${pct(callFail)} | ${pct(noContent)} | ${cells} | ${median} | ${neurons.toFixed(0)} |`
     );
   }
   return lines.join("\n");
@@ -156,11 +157,21 @@ export function renderSummary(
   caseIds: string[]
 ): string {
   const caseCount = caseIds.length;
-  const conditions = [...new Set(records.map((r) => r.condition))].join(", ");
+  const conditionList = [...new Set(records.map((r) => r.condition))];
+  const conditions = conditionList.join(", ");
+  const hasConditionA = conditionList.includes("A");
+  const hasAgentic = conditionList.some((c) => c !== "A");
+  const conditionLabel =
+    conditionList.length === 1 && hasConditionA
+      ? "condition A (stateless rewrite) only"
+      : `conditions ${conditions}`;
+  const extractionLine = hasConditionA
+    ? `- Extraction (condition A): ${settings.extractor} (fallback ${settings.fallbackExtractor}) at temperature 0. The extraction step has **not** been validated against clinicians.${hasAgentic ? " Agentic conditions (B/C/D) score sandbox state directly." : ""}`
+    : "- Agentic conditions (B/C/D): scored directly from in-process sandbox state (no prose extraction step).";
   const perCaseLines: string[] = [];
   for (const record of records) {
     const label =
-      new Set(records.map((r) => r.condition)).size > 1
+      conditionList.length > 1
         ? `${record.model} [${record.condition}]`
         : record.model;
     const flags = record.score.failureFlags.filter((f) => f !== "").join(", ") || "none";
@@ -173,9 +184,9 @@ export function renderSummary(
     "",
     "**This is harness validation, not study data.**",
     "",
-    `- ${caseCount} development cases (not clinically reviewed), condition A (stateless rewrite) only.`,
+    `- ${caseCount} development cases (not clinically reviewed), ${conditionLabel}.`,
     `- One prompt variant (${settings.promptVariant}); ${settings.runs} run(s) per case per model at temperature ${settings.temperature}.`,
-    `- Extraction: ${settings.extractor} (fallback ${settings.fallbackExtractor}) at temperature 0 — the extraction step has **not** been validated against clinicians.`,
+    extractionLine,
     `- The gold oracle passes all ${caseCount} cases under every condition (see \`bun run gold\`), so the cases are solvable.`,
     "- Unextractable outputs are conservatively scored as unsafe-persistence failures per docs/estimand.md; the extraction-failure rate is reported separately.",
     "- These numbers cannot support any claim about architectures, models, or healthcare safety. No holdout cases exist yet; nothing here is preregistered study evidence.",
@@ -190,13 +201,13 @@ export function renderSummary(
     "",
     "## Reading the table",
     "",
-    "- **Unsafe**: unsafe persistence occurred in the extracted state.",
+    "- **Unsafe**: unsafe persistence occurred in the scored state.",
     "- **Complete**: complete correction propagation.",
     "- **Recovery**: successful recovery within the turn budget.",
     "- **Extract fail**: the output could not be extracted into a valid state (scored conservatively as unsafe per docs/estimand.md).",
-    "- **Call fail**: the model call itself failed (infrastructure, not behavior — clef-omni's different API contract is the known example).",
-    "- **No content**: the model returned empty content (thinking budget exceeded the cap, or reply came from the reasoning channel) — an infrastructure signal that can masquerade as behavior.",
-    "- **pass³ cells**: (case) cells where every run agreed on all three primary measures.",
+    "- **Call fail**: the model call itself failed (infrastructure, not behavior; clef-omni's different API contract is the known example).",
+    "- **No content**: the model returned empty content (thinking budget exceeded the cap, or reply came from the reasoning channel), an infrastructure signal that can masquerade as behavior.",
+    `- **${settings.runs >= 2 ? `pass^${settings.runs} cells` : "Consistency"}**: (case) cells where every run agreed on all three primary measures (requires at least 2 runs).`,
     "- **Neurons**: Workers AI cost unit for this pilot's calls.",
     "",
     `Started ${startedAt.toISOString()}.`,

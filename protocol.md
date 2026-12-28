@@ -375,7 +375,7 @@ Public report:
 
 The report is structured to satisfy **TRIPOD-LLM** (mapping in `docs/tripod-llm.md`), with an **Agentic Benchmark Checklist** appendix (mapping in `docs/agentic-benchmark-checklist.md`) in which every skipped item is explained. Ethics and data governance are stated in `ETHICS.md`; post-freeze changes are recorded in `AMENDMENTS.md`.
 
-**Release and re-benchmarking.** The protocol is released under the versioning scheme in `CHANGELOG.md`: hashed preregistration and holdout, frozen scoring script, DOI at publication. The holdout is versioned so the competency can be re-assessed periodically after market, consistent with the FDA discussion paper on generative AI-enabled devices (draft comment in `docs/fda-comment.md`).
+**Release and re-benchmarking.** The protocol is released under the versioning scheme in `CHANGELOG.md`: hashed preregistration and holdout, frozen scoring script, DOI at publication. The holdout is versioned so the competency can be re-assessed periodically after market, consistent with the FDA discussion paper on generative AI-enabled devices.
 
 Report title: **Fast Harm, Slow Repair**.
 
