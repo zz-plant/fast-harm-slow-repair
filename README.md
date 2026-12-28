@@ -4,7 +4,7 @@
 
 **Does a healthcare AI workflow remain correctable after its record becomes wrong?**
 
-Quantitative instrument under [Ethotechnics](https://ethotechnics.org) for measuring error propagation and repair latency in healthcare AI workflows (testing Ethotechnics requirements 2 and 3, complementing its longitudinal `capacity_capture` benchmark). Not a standalone theory.
+Part of [Ethotechnics](https://ethotechnics.org): a quantitative test of error propagation and repair time in healthcare AI workflows.
 
 Version 0.1 draft · Draft protocol, not yet preregistered
 
