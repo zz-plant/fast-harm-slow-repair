@@ -1,5 +1,7 @@
 # Estimand and analysis units
 
+Plainly: what we count, in whom, and how we score broken or truncated runs.
+
 What exactly we measure, and in whom — fixed before any data is seen.
 
 Following ICH E9(R1), the estimand states the population, the treatment, the outcome, and how intercurrent events are handled.
