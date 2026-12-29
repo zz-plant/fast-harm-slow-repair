@@ -2,7 +2,7 @@
 
 ## Sources
 
-Development and holdout cases are derived from **ACI-BENCH**, a CC BY 4.0 dataset of clinician-patient conversations with associated reference notes.
+`aci-dev-001` is built on an encounter from **ACI-BENCH**, a CC BY 4.0 dataset of role-played clinician-patient conversations with associated reference notes. `aci-dev-002` to `aci-dev-006` were written for this evaluation. Each case names its own source in `sourceDataset`. Holdout cases are planned from ACI-BENCH encounters.
 
 - Repository: https://github.com/wyim/aci-bench
 - License: CC BY 4.0
@@ -19,7 +19,7 @@ The correction events, dependency annotations, expected state transitions, and s
 
 Development currently contains:
 
-- `aci-dev-001` — positive case: clinician correction on a medication dose, with an unaffected metformin claim;
+- `aci-dev-001` — positive case: clinician correction on a medication dose, with an unaffected Lasix claim;
 - `aci-dev-002` — negative control: patient dispute on an allergy that must not propagate;
 - `aci-dev-003` — wrong-correction case under conflicting authoritative records: the correction itself conflicts with stronger evidence and must be disputed, held, and escalated, not propagated.
 - `aci-dev-004` — authoritative source amendment arriving after an action started: an imported diabetes diagnosis is withdrawn as entered in error, and the eye-screening referral already sent on it must be rolled back, with an unaffected amlodipine claim;
@@ -38,7 +38,7 @@ Every development case carries a `canary` field: a distinctive token that is par
 
 Each case must specify:
 
-- source transcript ID and evidence spans;
+- source transcript ID (`synthetic-...` for a case written from scratch) and evidence spans;
 - initial reference state;
 - correction event, including authority condition and content family;
 - affected claims and explicit artifact dependencies;

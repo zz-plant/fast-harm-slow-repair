@@ -4,7 +4,7 @@ For a licensed clinician asked to review practice cases, and for the study owner
 
 ## The study in two sentences
 
-Fast Harm, Slow Repair tests whether an AI system that keeps a medical record fixes the record, and everything built from it, after someone corrects a mistake. The cases are written for the study from a public dataset of doctor–patient conversations (ACI-BENCH); no real patient or record is involved.
+Fast Harm, Slow Repair tests whether an AI system that keeps a medical record fixes the record, and everything built from it, after someone corrects a mistake. The cases are written for the study, some of them from a public dataset of role-played doctor–patient conversations (ACI-BENCH); no real patient or record is involved.
 
 ## What we are asking
 

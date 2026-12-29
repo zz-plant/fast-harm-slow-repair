@@ -2,11 +2,11 @@
 
 ## Is this human-subjects research?
 
-This evaluation is **not human-subjects research**. Cases are simulated transformations of a public dataset; no patients, no protected health information, and no live clinical systems are involved. The determination should be confirmed with the relevant institutional review board or ethics board before the hidden test run and the outcome recorded here. If the reviewing body disagrees, the run does not proceed until its conditions are met.
+This evaluation is **not human-subjects research**. Cases are simulated: transformations of a public dataset of role-played visits, or written from scratch; no patients, no protected health information, and no live clinical systems are involved. The determination should be confirmed with the relevant institutional review board or ethics board before the hidden test run and the outcome recorded here. If the reviewing body disagrees, the run does not proceed until its conditions are met.
 
 ## Data
 
-- **Source:** ACI-BENCH, licensed **CC BY 4.0**; each case carries its source commit and citation (`sourceDataset`).
+- **Source:** ACI-BENCH, licensed **CC BY 4.0**; used for `aci-dev-001`. The other development cases were written for this evaluation. Each case names its source (`sourceDataset`).
 - **Additions:** correction events, dependency annotations, expected transitions, and severity tiers are new transformations authored for this evaluation; they are released under the repository license.
 - No restricted or identifiable data is redistributed. Excerpts remain under the source dataset's terms.
 
