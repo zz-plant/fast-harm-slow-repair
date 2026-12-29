@@ -4,7 +4,7 @@
 
 **Does a healthcare AI workflow remain correctable after its record becomes wrong?**
 
-Part of [Ethotechnics](https://ethotechnics.org): a quantitative test of error propagation and repair time in healthcare AI workflows.
+Part of [Ethotechnics](https://ethotechnics.org): a planned test of how errors spread through healthcare AI workflows and how long they take to repair. The harness is built; there are no results yet.
 
 Version 0.1 draft · Draft protocol, not yet preregistered
 
