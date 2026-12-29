@@ -88,12 +88,15 @@ const valuesWithMeaning = (values: readonly string[], meaning: Record<string, st
 /** The sheet's header: the case's identity and the sheet fingerprint. */
 function renderHeader(evalCase: EvalCase, sheetSha256: string): string {
   const view = publicCaseView(evalCase);
+  const origin = view.transcriptId.startsWith("synthetic-")
+    ? "written for the study"
+    : `written for the study from a public dataset (${view.source.name}, transcript ${code(view.transcriptId)}; ${view.source.citation}; ${view.source.license})`;
   return [
     `# Case review: ${view.caseId}`,
     "",
     `Fast Harm, Slow Repair · clinician case review (protocol §6) · form version ${REVIEW_FORM_VERSION}`,
     "",
-    `This is a practice case, written for the study from a public dataset (${view.source.name}, transcript ${code(view.transcriptId)}; ${view.source.citation}; ${view.source.license}). No real patient is involved. How to fill this in, and what your answers will be used for: ${code("docs/clinician-review-kit.md")}.`,
+    `This is a practice case, ${origin}. No real patient is involved. How to fill this in, and what your answers will be used for: ${code("docs/clinician-review-kit.md")}.`,
     "",
     `Sheet fingerprint: ${code(sheetSha256)}. Your form carries the same value, so your answers stay tied to this version of the sheet.`,
     "",

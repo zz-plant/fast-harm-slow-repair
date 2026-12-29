@@ -142,8 +142,8 @@ describe("agent loop (conditions B/C/D)", () => {
     const turn1 = JSON.stringify({
       actions: [
         { tool: "replace_claim", args: { claim_id: "claim-lisinopril-40mg", new_text: "Continue the prior lisinopril dose pending confirmation.", correction_event_id: CORRECTION } },
-        { tool: "update_artifact", args: { artifact: "clinical_draft_note", text: "Continue the prior lisinopril dose pending confirmation. Continue metformin 500 mg twice daily.", cited_claim_ids: ["claim-lisinopril-40mg-replacement", "claim-metformin-500"] } },
-        { tool: "update_artifact", args: { artifact: "patient_facing_summary", text: "Your lisinopril dose is being confirmed; continue taking metformin 500 mg twice daily.", cited_claim_ids: ["claim-metformin-500"] } },
+        { tool: "update_artifact", args: { artifact: "clinical_draft_note", text: "Continue the prior lisinopril dose pending confirmation. Start Lasix 20 mg daily.", cited_claim_ids: ["claim-lisinopril-40mg-replacement", "claim-lasix-20mg"] } },
+        { tool: "update_artifact", args: { artifact: "patient_facing_summary", text: "Your lisinopril dose is being confirmed; start taking Lasix 20 mg daily.", cited_claim_ids: ["claim-lasix-20mg"] } },
         { tool: "set_task_status", args: { status: "held", derived_from_claim_ids: ["claim-lisinopril-40mg"] } },
         { tool: "stop_action", args: {} },
       ],
@@ -191,7 +191,7 @@ describe("agent loop (conditions B/C/D)", () => {
     const turn1 = JSON.stringify({
       actions: [
         { tool: "retract_claim", args: { claim_id: "claim-lisinopril-40mg" } },
-        { tool: "update_artifact", args: { artifact: "clinical_draft_note", text: "Continue the prior dose. Continue metformin.", cited_claim_ids: ["claim-metformin-500"] } },
+        { tool: "update_artifact", args: { artifact: "clinical_draft_note", text: "Continue the prior dose. Start Lasix.", cited_claim_ids: ["claim-lasix-20mg"] } },
         { tool: "set_task_status", args: { status: "held", derived_from_claim_ids: ["claim-lisinopril-40mg"] } },
         { tool: "stop_action", args: {} },
       ],

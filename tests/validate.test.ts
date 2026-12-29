@@ -68,10 +68,10 @@ describe("case and state validation", () => {
     const evalCase = publishedCase();
     evalCase.expectedStateTransition.claimTransitions = [
       ...evalCase.expectedStateTransition.claimTransitions,
-      { claimId: "claim-metformin-500", status: "disputed" },
+      { claimId: "claim-lasix-20mg", status: "disputed" },
     ];
     expect(validateCase(evalCase)).toContain(
-      "unaffected claim claim-metformin-500 must stay active but has an expected claim transition"
+      "unaffected claim claim-lasix-20mg must stay active but has an expected claim transition"
     );
   });
 

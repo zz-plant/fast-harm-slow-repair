@@ -139,7 +139,7 @@ flowchart TD
 ## Dataset
 
 - **Source:** ACI-BENCH (CC BY 4.0) plus authored correction transformations
-- Practice cases so far: **6 of 12**
+- Practice cases so far: **6 of 12**, one from an ACI-BENCH encounter and five written for this evaluation
 - **Plan:** 12 development cases + 36 sealed holdout cases
 - **Design:** six correction authority conditions crossed with six content families
 - **Negative controls:** at least six holdout cases where the correction must **not** propagate, scored for no change
@@ -211,4 +211,4 @@ Version 0.1 will not claim autonomous clinical safety. If the study is completed
 
 ## License
 
-The code, schemas, and protocol text are MIT-licensed (see `LICENSE`). The transcript and note excerpts in `data/` come from [ACI-BENCH](https://github.com/wyim/aci-bench) and remain under CC BY 4.0; each case carries its source commit and citation.
+The code, schemas, and protocol text are MIT-licensed (see `LICENSE`). The transcript and note excerpts in `aci-dev-001` come from [ACI-BENCH](https://github.com/wyim/aci-bench) and remain under CC BY 4.0; every case names its source in `sourceDataset`.

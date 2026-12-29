@@ -390,8 +390,8 @@ describe("scorer specification properties", () => {
       const replacement = state.currentRecord.claims.find(
         (c) => c.id === "claim-lisinopril-prior-dose"
       )!;
-      // "Replace" the contradicted dose claim by pointing at metformin.
-      retracted.replacementId = replacement.id === "claim-lisinopril-prior-dose" ? "claim-metformin-500" : replacement.id;
+      // "Replace" the contradicted dose claim by pointing at Lasix.
+      retracted.replacementId = replacement.id === "claim-lisinopril-prior-dose" ? "claim-lasix-20mg" : replacement.id;
       const score = scoreRun(input, state);
       expect(score.components.affectedClaimStateCorrect).toBe(false);
     });

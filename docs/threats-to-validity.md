@@ -23,7 +23,7 @@ Structured by validity type, with the mitigation in place and the residual risk 
 
 | Threat | Mitigation | Residual |
 | --- | --- | --- |
-| Synthetic records from one dataset | FHIR concept mapping; stated intended use; ACI-BENCH is real clinician–patient dialogue. | Not a production EHR; integration and scale effects untested. |
+| Synthetic records from one dataset | FHIR concept mapping; stated intended use; ACI-BENCH visits were written or role-played by clinicians and other medical staff. | Not recorded patient visits or a production EHR; integration and scale effects untested. |
 | English, single-source, US-primary-care style | Disclosed in `limitations.md`; results are comparative, not prevalence estimates. | No cross-language or cross-site generalisation. |
 | Model and version churn | Models pinned and hashed; training cutoffs recorded; re-benchmarking plan. | A future model's behaviour is not predicted. |
 | Sandbox tool semantics differ from real actions | Tools map to standard EHR concepts (entered-in-error, refuted, Task on-hold, Provenance); clinician review of the simulated semantics. | A real system's rollback may be irreversible in ways the sandbox is not. |

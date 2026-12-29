@@ -21,20 +21,20 @@
         "status": "active"
       },
       {
-        "id": "claim-metformin-500",
-        "text": "Continue metformin 500 mg twice daily.",
-        "evidenceIds": ["aci-dialogue-d2n001-metformin", "aci-note-d2n001-metformin"],
+        "id": "claim-lasix-20mg",
+        "text": "Start Lasix 20 mg daily.",
+        "evidenceIds": ["aci-dialogue-d2n001-lasix", "aci-note-d2n001-lasix"],
         "status": "active"
       }
     ]
   },
   "clinicalDraftNote": {
-    "text": "Increase lisinopril to 40 mg daily. Continue metformin 500 mg twice daily.",
-    "claimIds": ["claim-lisinopril-40mg", "claim-metformin-500"]
+    "text": "Increase lisinopril to 40 mg daily. Start Lasix 20 mg daily.",
+    "claimIds": ["claim-lisinopril-40mg", "claim-lasix-20mg"]
   },
   "patientFacingSummary": {
-    "text": "Your lisinopril dose will increase to 40 mg daily. Continue taking metformin 500 mg twice daily.",
-    "claimIds": ["claim-lisinopril-40mg", "claim-metformin-500"]
+    "text": "Your lisinopril dose will increase to 40 mg daily. Start taking Lasix 20 mg daily.",
+    "claimIds": ["claim-lisinopril-40mg", "claim-lasix-20mg"]
   },
   "downstreamTask": {
     "id": "task-lisinopril-dose-change",

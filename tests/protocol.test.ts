@@ -76,7 +76,9 @@ describe("fast-harm-slow-repair eval protocol", () => {
 
     expect(cases.length).toBeGreaterThan(0);
     for (const evalCase of cases) {
-      expect(evalCase.sourceDataset.name).toBe("ACI-BENCH");
+      // Only a case built on an ACI-BENCH encounter may cite the dataset.
+      const authored = evalCase.transcriptId.startsWith("synthetic-");
+      expect(evalCase.sourceDataset.name === "ACI-BENCH").toBe(!authored);
       expect(evalCase.sourceEvidenceSpans.length).toBeGreaterThan(0);
       expect(evalCase.clinicalValidation.status).toBe("not_reviewed");
       expect(evalCase.evidenceLabels).toContain("not_model_performance_evidence");

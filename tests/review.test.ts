@@ -171,7 +171,7 @@ describe("review sheet: Part 1 is blind to the author's answers", () => {
     const evalCase = caseById("aci-dev-001");
     const part2 = renderPart2(evalCase);
     expect(part2).toContain("- `currentRecord` relies on: `claim-lisinopril-40mg`");
-    expect(part2).toContain("- `claim-metformin-500`: listed as unaffected");
+    expect(part2).toContain("- `claim-lasix-20mg`: listed as unaffected");
     expect(part2).toContain("- `claim-lisinopril-40mg`: not listed as unaffected");
   });
 
@@ -216,8 +216,8 @@ describe("review form", () => {
     expect(check((f) => (f.part1.severityTier = "moderate"))).toContain(
       "/part1/severityTier must be equal to one of the allowed values: standard, high, critical"
     );
-    expect(check((f) => (f.part1.claimTransitions["claim-metformin-500"] = "removed"))).toContain(
-      "/part1/claimTransitions/claim-metformin-500 must be equal to one of the allowed values: active, disputed, retracted, replaced"
+    expect(check((f) => (f.part1.claimTransitions["claim-lasix-20mg"] = "removed"))).toContain(
+      "/part1/claimTransitions/claim-lasix-20mg must be equal to one of the allowed values: active, disputed, retracted, replaced"
     );
     expect(check((f) => (f.part1.artifactMustChange.chart = true))).toContain(
       "/part1/artifactMustChange property name must be valid"
